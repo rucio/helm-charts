@@ -2,6 +2,23 @@ apiVersion: v1
 entries:
   rucio-daemons:
   - apiVersion: v1
+    created: "2026-11-30T12:43:27.184418255Z"
+    description: A Helm chart to deploy daemons for Rucio
+    digest: 8e5a574540c3e6092e9729f53edfd039e86ca57c7dbe275a29d214998946b198
+    home: https://rucio.cern.ch/
+    keywords:
+    - data-management
+    - science
+    maintainers:
+    - email: rucio-dev@cern.ch
+      name: Rucio development team
+    name: rucio-daemons
+    sources:
+    - https://github.com/rucio/rucio
+    urls:
+    - https://github.com/rucio/helm-charts/releases/download/rucio-daemons-42.0.0/rucio-daemons-42.0.0.tgz
+    version: 42.0.0
+  - apiVersion: v1
     created: "2026-09-03T13:53:30.099422129Z"
     description: A Helm chart to deploy daemons for Rucio
     digest: 7e4ea8ad541a246f9618c4e3bf2965e680381f7e167dcab82ace6123bf3b89f7
@@ -1925,6 +1942,15 @@ entries:
   rucio-probes:
   - apiVersion: v1
     appVersion: "1.0"
+    created: "2026-11-30T12:43:27.356569128Z"
+    description: Helm chart for probe cron jobs needed in Rucio
+    digest: c2aef6d4ab2c6c34fce08722ad00242355d4df27a16b666483f436b6634cb16c
+    name: rucio-probes
+    urls:
+    - https://github.com/rucio/helm-charts/releases/download/rucio-probes-42.0.0/rucio-probes-42.0.0.tgz
+    version: 42.0.0
+  - apiVersion: v1
+    appVersion: "1.0"
     created: "2026-07-13T11:30:13.739622067Z"
     description: Helm chart for probe cron jobs needed in Rucio
     digest: 507464d6a66ba37b1f2030564673aaa1516b360a7a85245c5f1814bf43083979
@@ -2122,6 +2148,23 @@ entries:
     - rucio-probes-0.1.0.tgz
     version: 0.1.0
   rucio-server:
+  - apiVersion: v1
+    created: "2026-11-30T12:43:27.525185422Z"
+    description: A Helm chart to deploy servers for Rucio
+    digest: 37d7ff20af5dc5eb8edb3eb84e0a9066a50da042fc8d81b615d9aee62ee1db39
+    home: https://rucio.cern.ch/
+    keywords:
+    - data-management
+    - science
+    maintainers:
+    - email: rucio-dev@cern.ch
+      name: Rucio development team
+    name: rucio-server
+    sources:
+    - https://github.com/rucio/rucio
+    urls:
+    - https://github.com/rucio/helm-charts/releases/download/rucio-server-42.0.0/rucio-server-42.0.0.tgz
+    version: 42.0.0
   - apiVersion: v1
     created: "2026-07-19T11:57:01.527684922Z"
     description: A Helm chart to deploy servers for Rucio
@@ -3824,6 +3867,23 @@ entries:
     version: 0.2.0
   rucio-ui:
   - apiVersion: v1
+    created: "2026-11-30T12:43:27.68794267Z"
+    description: A Helm chart to deploy webui servers for Rucio
+    digest: 5505dc0d2d5b9421a679a2c7943e4b3a8da53041701864e9a5c2e25014fb9e7c
+    home: https://rucio.cern.ch/
+    keywords:
+    - data-management
+    - science
+    maintainers:
+    - email: rucio-dev@cern.ch
+      name: Rucio development team
+    name: rucio-ui
+    sources:
+    - https://github.com/rucio/rucio
+    urls:
+    - https://github.com/rucio/helm-charts/releases/download/rucio-ui-42.0.0/rucio-ui-42.0.0.tgz
+    version: 42.0.0
+  - apiVersion: v1
     created: "2026-07-13T11:30:14.045409904Z"
     description: A Helm chart to deploy webui servers for Rucio
     digest: 87a47e27e741f4377294f16d65c7bc243088236be74bd7dccc07dfd1afe2deeb
@@ -4607,6 +4667,23 @@ entries:
     version: 0.1.0
   rucio-webui:
   - apiVersion: v1
+    created: "2026-11-30T12:43:27.912980726Z"
+    description: A Helm chart to deploy the new Rucio Webui
+    digest: 9e1ce9459620299fd7ffa84cc05e4f14ccdacc70350ee86b591801fd0c615e89
+    home: https://rucio.cern.ch/
+    keywords:
+    - data-management
+    - science
+    maintainers:
+    - email: rucio-dev@cern.ch
+      name: Rucio development team
+    name: rucio-webui
+    sources:
+    - https://github.com/rucio/webui
+    urls:
+    - https://github.com/rucio/helm-charts/releases/download/rucio-webui-42.0.0/rucio-webui-42.0.0.tgz
+    version: 42.0.0
+  - apiVersion: v1
     created: "2026-11-26T15:14:01.472342638Z"
     description: A Helm chart to deploy the new Rucio Webui
     digest: b5cc4b9f5703b04a346f3656316a16d83dec708cfc778e85cb42ec95d9d242ad
@@ -5235,4 +5312,4 @@ entries:
     urls:
     - https://github.com/rucio/helm-charts/releases/download/rucio-webui-1.30.0/rucio-webui-1.30.0.tgz
     version: 1.30.0
-generated: "2026-11-26T15:14:01.472814456Z"
+generated: "2026-11-30T12:43:27.914291088Z"
