@@ -1,0 +1,164 @@
+{{- if gt (int .Values.replicaCount) 0 -}}
+{{- $fullName := include "rucio.fullname" . -}}
+{{- if .Values.httpRoute.enabled -}}
+{{- $httpRoute := .Values.httpRoute -}}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $fullName }}
+  labels:
+    app: {{ template "rucio.name" . }}
+    chart: {{ template "rucio.chart" . }}
+    release: {{ .Release.Name }}
+    heritage: {{ .Release.Service }}
+{{- with $httpRoute.annotations }}
+  annotations:
+{{ toYaml . | indent 4 }}
+{{- end }}
+spec:
+  parentRefs:
+    {{- range $httpRoute.parentRefs }}
+    - group: {{ .group | default "gateway.networking.k8s.io" }}
+      kind: {{ .kind | default "Gateway" }}
+      name: {{ (required "parentRefs needs name" .name) }}
+      {{- if .namespace }}
+      namespace: {{ .namespace }}
+      {{- end }}
+      {{- if .sectionName }}
+      sectionName: {{ .sectionName }}
+      {{- end }}
+      {{- if .port }}
+      port: {{ .port }}
+      {{- end }}
+    {{- end }}
+  {{- if $httpRoute.hostnames }}
+  hostnames:
+    {{- range $httpRoute.hostnames }}
+    - {{ . | quote }}
+    {{- end }}
+  {{- end }}
+  rules:
+    {{- range $httpRoute.rules }}
+    - backendRefs:
+        {{- range (.backendRefs | default (list (dict))) }}
+        - group: {{ .group | default "" | quote }}
+          kind: {{ .kind | default "Service" }}
+          name: {{ .name | default $fullName }}
+          {{- if .namespace }}
+          namespace: {{ .namespace }}
+          {{- end }}
+          {{- if .port }}
+          port: {{ .port }}
+          {{- else if eq (.kind | default "Service") "Service" }}
+          port: {{ required "Service backendRef needs .port or service.port" $.Values.service.port }}
+          {{- end }}
+          weight: {{ if hasKey . "weight" }}{{ .weight }}{{ else }}1{{ end }}
+          {{- with .filters }}
+          filters:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+        {{- end }}
+      {{- with .matches }}
+      matches:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .filters }}
+      filters:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .timeouts }}
+      timeouts:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- if .name }}
+      name: {{ .name }}
+      {{- end }}
+    {{- end }}
+{{- end }}
+{{- if .Values.tlsRoute.enabled }}
+{{- $tlsRoute := .Values.tlsRoute }}
+---
+apiVersion: {{ $tlsRoute.apiVersion | default "gateway.networking.k8s.io/v1" }}
+kind: TLSRoute
+metadata:
+  name: {{ $fullName }}
+  labels:
+    app: {{ template "rucio.name" . }}
+    chart: {{ template "rucio.chart" . }}
+    release: {{ .Release.Name }}
+    heritage: {{ .Release.Service }}
+{{- with $tlsRoute.annotations }}
+  annotations:
+{{ toYaml . | indent 4 }}
+{{- end }}
+spec:
+  parentRefs:
+    {{- range $tlsRoute.parentRefs }}
+    - group: {{ .group | default "gateway.networking.k8s.io" }}
+      kind: {{ .kind | default "Gateway" }}
+      name: {{ (required "parentRefs needs name" .name) }}
+      {{- if .namespace }}
+      namespace: {{ .namespace }}
+      {{- end }}
+      {{- if .sectionName }}
+      sectionName: {{ .sectionName }}
+      {{- end }}
+      {{- if .port }}
+      port: {{ .port }}
+      {{- end }}
+    {{- end }}
+  {{- if $tlsRoute.hostnames }}
+  hostnames:
+    {{- range $tlsRoute.hostnames }}
+    - {{ . | quote }}
+    {{- end }}
+  {{- end }}
+  rules:
+    {{- range $tlsRoute.rules }}
+    - backendRefs:
+        {{- range (required "each tlsRoute rule needs backendRefs" .backendRefs) }}
+        - group: {{ .group | default "" | quote }}
+          kind: {{ .kind | default "Service" }}
+          name: {{ .name | default $fullName }}
+          {{- if .namespace }}
+          namespace: {{ .namespace }}
+          {{- end }}
+          {{- if .port }}
+          port: {{ .port }}
+          {{- else if eq (.kind | default "Service") "Service" }}
+          port: {{ required "Service backendRef needs .port or service.port" $.Values.service.port }}
+          {{- end }}
+          weight: {{ if hasKey . "weight" }}{{ .weight }}{{ else }}1{{ end }}
+        {{- end }}
+      {{- if .name }}
+      name: {{ .name }}
+      {{- end }}
+    {{- end }}
+{{- end }}
+{{- if .Values.referenceGrant.enabled }}
+{{- $referenceGrant := .Values.referenceGrant }}
+---
+apiVersion: {{ $referenceGrant.apiVersion | default "gateway.networking.k8s.io/v1beta1" }}
+kind: ReferenceGrant
+metadata:
+  name: {{ $referenceGrant.name }}
+  {{- if $referenceGrant.namespace }}
+  namespace: {{ $referenceGrant.namespace }}
+  {{- end }}
+spec:
+  from:
+    {{- range $referenceGrant.from }}
+    - group: {{ .group | default "gateway.networking.k8s.io" }}
+      kind: {{ required "ReferenceGrant.from needs .kind" .kind }}
+      namespace: {{ required "ReferenceGrant.from needs .namespace" .namespace }}
+    {{- end }}
+  to:
+    {{- range $referenceGrant.to }}
+    - group: {{ .group | default "" | quote }}
+      kind: {{ required "ReferenceGrant.to needs .kind" .kind }}
+      {{- if .name }}
+      name: {{ .name }}
+      {{- end }}
+    {{- end }}
+{{- end }}
+{{- end }}
